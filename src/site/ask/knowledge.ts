@@ -53,6 +53,15 @@ export const CONTACT = {
   calendly: "https://calendly.com/jonathanbernard265/30min",
 };
 
+const SITE = "https://jonathanbw.me";
+
+// A page's markdown as KB lines, so Alfred knows everything the page shows; images carry no facts
+const pageLines = (md: string) =>
+  md
+    .split("\n")
+    .map((l) => l.trimEnd().replace(/^#+\s+/, ""))
+    .filter((l) => l.trim() && !/^```|^!\[.*\]\(.*\)$/.test(l.trim()));
+
 const slug = (s: string) =>
   s
     .toLowerCase()
@@ -135,9 +144,12 @@ const projectEntries: KBEntry[] = projects.map((p) => ({
   text: [`${p.title}: ${p.description}`]
     .concat(p.longDescription.split(/\n+/).filter(Boolean))
     .concat(p.features.map((f) => `- ${f}`))
+    .concat(p.howItWorks ? pageLines(p.howItWorks) : [])
     .concat([`Built with: ${p.technologies.join(", ")}`])
     .concat(p.demo ? [`Link: ${p.demo}`] : [])
     .concat(p.github ? [`Code: ${p.github}`] : [])
+    .concat(p.dmgUrl ? [`Download: ${p.dmgUrl}`] : [])
+    .concat([`Page on this site: ${SITE}/project/${p.id}`])
     .join("\n"),
   tags: ["project", "build", "made", "app", "portfolio"].concat(p.id === "taxbuddy" || p.id === "tbd" ? ["now", "active"] : []),
 }));
@@ -164,7 +176,7 @@ const skills: KBEntry = {
 const journeyEntries: KBEntry[] = milestones.map((m, i) => ({
   path: `kb/journey/${m.date}-${slug(m.short)}.md`,
   title: m.title,
-  text: `${fmtTerm(m.date)} · ${m.title}: "${m.body}"`,
+  text: `${fmtTerm(m.date)} · ${m.title}: "${m.body}"` + (m.stat ? `\nBy the numbers: ${m.stat}` : ""),
   tags: ["journey", "story", "timeline", "milestone", "history", "background"].concat(
     i === milestones.length - 1 ? ["now", "latest"] : []
   ),
@@ -173,7 +185,9 @@ const journeyEntries: KBEntry[] = milestones.map((m, i) => ({
 const guideEntries: KBEntry[] = guides.map((g) => ({
   path: `kb/guides/${slug(g.id)}.md`,
   title: g.title,
-  text: `${g.title} (${g.category}, ${g.publishDate}): ${g.description}`,
+  text: [`${g.title} (${g.category}, ${g.publishDate}): ${g.description}`, `Read it: ${SITE}/guide/${g.id}`]
+    .concat(pageLines(g.content))
+    .join("\n"),
   tags: ["guide", "blog", "writing", "article", "tutorial", "wrote", "post"],
 }));
 

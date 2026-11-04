@@ -61,13 +61,17 @@ export const BonitoLive = () => {
   const [ref, seen] = useSeen();
   const tv = useRef<HTMLIFrameElement>(null);
   const [room, setRoom] = useState<string | null>(null);
-  // The TV says which room it's in; the phone joins it
-  useFrameMessages(tv, (d) => d.room && setRoom(d.room));
+  // The TV says which room it's in once it's listening, so that's when it's told to start on Lakeside
+  useFrameMessages(tv, (d) => {
+    if (!d.room) return;
+    setRoom(d.room);
+    tv.current?.contentWindow?.postMessage({ design: "lakeside" }, "*");
+  });
 
   return (
     <div ref={ref}>
       <div className="bonito-room">
-        <Tv src={seen ? `${BASE}app/?demo` : null} title="Bonito, running live" frame={tv} live />
+        <Tv src={seen ? `${BASE}app/?demo&timelapse=30` : null} title="Bonito, running live" frame={tv} live />
         <div className="bonito-phone">
           {room && <iframe src={`${BASE}jam/?room=${room}#remote`} title="Bonito's phone remote, joined to the TV" />}
         </div>

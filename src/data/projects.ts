@@ -1,6 +1,9 @@
+export type Category = "Utilities" | "Finance" | "AI & learning" | "Campus" | "Home & play";
+
 export interface Project {
   id: string;
   title: string;
+  category: Category;
   description: string;
   longDescription: string;
   technologies: string[];
@@ -21,6 +24,7 @@ export const projects: Project[] = [
   {
     id: "taxbuddy",
     title: "TaxBuddy",
+    category: "Finance",
     description:
       "A tax filing platform for international students — upload your documents and get a filled-out 1040-NR in under 10 minutes, no manual data entry.",
     longDescription:
@@ -84,6 +88,7 @@ Free to use. The IRS restricts e-filing of 1040-NR for many filers, so TaxBuddy 
   {
     id: "tbd",
     title: "TBD",
+    category: "AI & learning",
     description:
       "A visual way to understand code you didn't write — start from what the app does, then drill down level by level to the exact lines behind it.",
     longDescription:
@@ -104,6 +109,7 @@ Free to use. The IRS restricts e-filing of 1040-NR for many filers, so TaxBuddy 
   {
     id: "bonito",
     title: "Bonito",
+    category: "Home & play",
     description:
       "A home screen for the whole room: arcade and party games, your phone as the remote, and a Spotify queue your friends can add to. Free and open source.",
     longDescription:
@@ -125,8 +131,31 @@ Free to use. The IRS restricts e-filing of 1040-NR for many filers, so TaxBuddy 
     screenshots: ["/bonito-bonito.jpg", "/bonito-real-tv.jpg", "/bonito-horizon.jpg", "/bonito-dial.jpg", "/bonito-panorama.jpg", "/bonito-mediabar.jpg"],
   },
   {
+    id: "monitor",
+    title: "Monitor",
+    category: "Utilities",
+    description:
+      "A Mac menu bar app that writes down what your Mac actually does all week (memory, CPU, GPU, disk), so \"16 or 32 GB?\" stops being a guess.",
+    longDescription:
+      "Spec sheets tell you what a Mac can do, not what you do with it. Every \"how much RAM do I need\" thread ends in \"it depends\", and it depends on you. I wanted a real answer before buying my next Mac, so I built one.\n\nMonitor sits in the menu bar as a single number. Click it and you get Activity Monitor without the spreadsheet: how hard memory is being squeezed, which apps hold it (Chrome's 31 helper processes count as one Chrome), what's using the CPU, and which folders are filling the disk.\n\nIn the background it takes a reading every five seconds and writes one line of plain JSON a minute to a file on your Mac that you can open, read and delete. It records memory demand rather than \"used\", because macOS fills RAM on purpose, and logs every pressure spike with the app that was biggest at the time. After a week you click Export logs, get a zip and a ready-made prompt, and hand both to Claude, ChatGPT or Gemini, which tells you how much RAM, which chip and how much storage your next Mac needs.\n\nIt installs with one line in Terminal and starts at login.",
+    technologies: ["Swift", "SwiftUI", "AppKit", "IOKit", "Mach APIs", "Python", "launchd"],
+    features: [
+      "One number in the menu bar; click it for memory, CPU, storage and recent spikes",
+      "Counts memory demand, including compressed memory and swap, not just \"used\"",
+      "Logs every pressure spike with the app that was biggest at the time",
+      "Groups helper processes by app, so Chrome is one line, not 31",
+      "Plain JSON, one line a minute, stored only on your Mac",
+      "Export logs gives you a zip and a prompt for your AI to size your next Mac",
+      "Disk use sampled hourly, so storage growth per day is a real number",
+      "Record history off means live-only, nothing written to disk",
+    ],
+    demo: "https://jbw9.github.io/monitor/",
+    image: "/monitor.jpg",
+  },
+  {
     id: "visulearn",
     title: "VisuLearn",
+    category: "AI & learning",
     description:
       "An AI-powered visual learning platform that answers questions with interactive step-through animations instead of walls of text.",
     longDescription:
@@ -181,6 +210,7 @@ Deployed on AWS ECS Fargate behind an Application Load Balancer, with DynamoDB f
   {
     id: "idx-trading-optimizer",
     title: "Automated IDX Trading",
+    category: "Finance",
     description:
       "Autonomous parameter optimization system for Indonesian stock market (IDX) focused on end-of-day broker flow and accumulation analysis.",
     longDescription:
@@ -306,6 +336,7 @@ Signals: 187 | Win Rate: 67.4% | Avg P&L: +5.8% | Sharpe: 2.34
   {
     id: "habit-reminder",
     title: "HabitReminder",
+    category: "Utilities",
     description:
       "A macOS menu bar app that detects mouth breathing in real-time using computer vision, alerting you to breathe through your nose after ~5 seconds.",
     longDescription:
@@ -390,6 +421,7 @@ Two mechanisms prevent alert fatigue:
   {
     id: "seam-carving",
     title: "Image Resizing Program",
+    category: "Utilities",
     description:
       "Quickly resize images without losing information with the Seam Carving Algorithm.",
     longDescription:
@@ -514,6 +546,7 @@ Two mechanisms prevent alert fatigue:
   {
     id: "explorify",
     title: "Explorify",
+    category: "Campus",
     description:
       "A full-stack IOS app that simplifies the process of finding events around the UIUC campus. With a built in RSVP feature, allowing users to RSVP in less than 3 seconds",
     longDescription:
@@ -533,6 +566,7 @@ Two mechanisms prevent alert fatigue:
   {
     id: "illinois-marketplace",
     title: "Illinois Marketplace",
+    category: "Campus",
     description:
       "A Facebook Marketplace-style platform exclusively for University of Illinois students with anonymous browsing and manual transaction verification.",
     longDescription:
@@ -555,6 +589,7 @@ Two mechanisms prevent alert fatigue:
   {
     id: "spending-tracker",
     title: "Spending Tracker",
+    category: "Finance",
     description:
       "Simple spending tracker website, developed from scratch in 2 hours.",
     longDescription:
@@ -575,6 +610,7 @@ Two mechanisms prevent alert fatigue:
   {
     id: "GoBites",
     title: "GoBites",
+    category: "Campus",
     description:
       "A simple IOS app that allows people to quickly track and navigate to food trucks around the UIUC campus.",
     longDescription:
@@ -595,6 +631,7 @@ Two mechanisms prevent alert fatigue:
   {
     id: "akar",
     title: "akar.study",
+    category: "AI & learning",
     description:
       "An open-source flashcard platform utilizing spaced repetition to optimize learning, integrated a Pomodoro timer to boost productivity,",
     longDescription:

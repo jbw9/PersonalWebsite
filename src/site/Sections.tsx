@@ -2,7 +2,7 @@ import { ReactNode, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { IconBrandGithub, IconBrandLinkedin, IconCalendar, IconMail } from "@tabler/icons-react";
 import { experiences, education, involvements } from "../data";
-import { projects } from "../data/projects";
+import { Category, Project, projects } from "../data/projects";
 import { guides } from "../data/guides";
 import { createPortal } from "react-dom";
 import { GlobeBox, ShapeKey } from "./contracts";
@@ -24,6 +24,11 @@ const NOW: Record<string, { label: string; color: string }> = {
 };
 const featured = projects.filter((p) => p.id in NOW);
 const rest = projects.filter((p) => !(p.id in NOW));
+// the row under the "now" cards; "See all" swaps it for every project grouped by type
+const PICKS = ["bonito", "monitor", "visulearn"];
+const picks = PICKS.map((id) => rest.find((p) => p.id === id)!);
+const CATEGORIES: Category[] = ["Utilities", "Finance", "AI & learning", "Campus", "Home & play"];
+const groups = CATEGORIES.map((c) => ({ name: c, items: rest.filter((p) => p.category === c) })).filter((g) => g.items.length);
 const ext = (href: string) => (href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
 const imgOf = (src: string) => (src.startsWith("http") || src.startsWith("data:") || src.startsWith("/") ? src : `/${src}`);
 const ICONS: Record<string, typeof IconMail> = { Email: IconMail, GitHub: IconBrandGithub, LinkedIn: IconBrandLinkedin, Calendly: IconCalendar };
@@ -50,6 +55,25 @@ const Head = ({ title }: { title: string }) => (
     <h2 className="text-[clamp(2.6rem,5.5vw,4.6rem)] font-light italic leading-[0.95]">{title}</h2>
   </Reveal>
 );
+
+const Card = ({ p, i, onOpen }: { p: Project; i: number; onOpen: (id: string) => void }) => {
+  const img = p.thumbnail || p.image || p.screenshots?.[0];
+  return (
+    <Reveal delay={(i % 3) * 0.08}>
+      <button data-card onClick={() => onOpen(p.id)} className="rx-poster text-left group w-full">
+        <div data-frame="22" className="rx-still aspect-[16/10] rounded-[22px] bg-[#0f1626] border border-[#e6ecf5]/10 group-hover:border-[#5b9cff]/60 transition-colors">
+          {img ? (
+            <img src={img} alt={p.title} className="w-full h-full object-cover object-top" />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center text-3xl italic font-light text-[#e6ecf5]/45 px-6 text-center">{p.title}</div>
+          )}
+        </div>
+        <div className="mt-4 px-1 text-[1.5rem] italic leading-tight group-hover:text-[#5b9cff] transition-colors">{p.title}</div>
+        <p className="mt-1 px-1 text-[#8692a8] text-[1rem] leading-snug line-clamp-2">{p.description}</p>
+      </button>
+    </Reveal>
+  );
+};
 
 const Logo = ({ src, size = "w-11 h-11" }: { src: string; size?: string }) => (
   <img src={imgOf(src)} alt="" className={`${size} rounded-xl object-cover shrink-0`} />
@@ -447,35 +471,38 @@ const Sections = ({ vw, navH, globe, done, fine, reduce, onOpen, onGuide, onAsk,
               );
             })}
           </div>
-          <div className="relative">
-          <div className="mt-14 grid gap-x-7 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">
-            {(allProjects ? rest : rest.slice(0, 6)).map((p, i) => {
-              const img = p.thumbnail || p.image || p.screenshots?.[0];
-              return (
-                <Reveal key={p.id} delay={(i % 3) * 0.08}>
-                  <button data-card onClick={() => onOpen(p.id)} className="rx-poster text-left group w-full">
-                    <div data-frame="22" className="rx-still aspect-[16/10] rounded-[22px] bg-[#0f1626] border border-[#e6ecf5]/10 group-hover:border-[#5b9cff]/60 transition-colors">
-                      {img ? (
-                        <img src={img} alt={p.title} className="w-full h-full object-cover object-top" />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center text-3xl italic font-light text-[#e6ecf5]/45 px-6 text-center">{p.title}</div>
-                      )}
-                    </div>
-                    <div className="mt-4 px-1 text-[1.5rem] italic leading-tight group-hover:text-[#5b9cff] transition-colors">{p.title}</div>
-                    <p className="mt-1 px-1 text-[#8692a8] text-[1rem] leading-snug line-clamp-2">{p.description}</p>
-                  </button>
+          {allProjects ? (
+            groups.map((g) => (
+              <div key={g.name} className="mt-16">
+                <Reveal className="flex items-baseline gap-3 border-b border-[#e6ecf5]/10 pb-3">
+                  <h3 className="text-[1.9rem] italic font-light leading-none">{g.name}</h3>
+                  <span className="rx-mono text-[10px] text-[#8692a8]">{g.items.length}</span>
                 </Reveal>
-              );
-            })}
-          </div>
-          {!allProjects && rest.length > 6 && (
-            // the second row fades into the page, with the way to the rest sitting on it
-            <div className="absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-b from-transparent via-[#070b14]/85 to-[#070b14] flex items-end justify-center pb-2">
-              <button onClick={() => setAllProjects(true)} className="rx-btn">
-                See all {rest.length + featured.length} projects ↓
-              </button>
+                <div className="mt-8 grid gap-x-7 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">
+                  {g.items.map((p, i) => (
+                    <Card key={p.id} p={p} i={i} onOpen={onOpen} />
+                  ))}
+                </div>
+              </div>
+            ))
+          ) : (
+            <div className="mt-14 grid gap-x-7 gap-y-11 sm:grid-cols-2 lg:grid-cols-3">
+              {picks.map((p, i) => (
+                <Card key={p.id} p={p} i={i} onOpen={onOpen} />
+              ))}
             </div>
           )}
+          <div className="mt-12 flex justify-center">
+            <button
+              onClick={() => {
+                // collapsing from the bottom of a long list would leave you far below the section
+                if (allProjects) document.getElementById("rx-projects")?.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+                setAllProjects(!allProjects);
+              }}
+              className="rx-btn"
+            >
+              {allProjects ? "Show fewer ↑" : `See all ${projects.length} projects, by type ↓`}
+            </button>
           </div>
         </section>
 

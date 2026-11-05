@@ -20,7 +20,7 @@ export const SECTIONS = [
 // what I'm building now, shown side by side above the rest
 const NOW: Record<string, { label: string; color: string }> = {
   taxbuddy: { label: "active project", color: "#7bd88f" },
-  tbd: { label: "in development", color: "#f2b35b" },
+  bluprint: { label: "in development", color: "#f2b35b" },
 };
 const featured = projects.filter((p) => p.id in NOW);
 const rest = projects.filter((p) => !(p.id in NOW));

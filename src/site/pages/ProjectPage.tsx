@@ -119,10 +119,12 @@ const ProjectPage = () => {
         </Rise>
       </header>
 
-      {(hero || p.videoUrl) && (
+      {(p.siteUrl || hero || p.videoUrl) && (
         <Rise d={0.32} className={`${pad} mt-14 md:mt-20`}>
           {p.id === "bonito" ? (
             <BonitoLive />
+          ) : p.siteUrl ? (
+            <iframe src={p.siteUrl} title={`${p.title} site`} className="rxp-hero block w-full h-[85vh] min-h-[600px] rounded-3xl bg-white" />
           ) : (
             <div className="rxp-hero rounded-3xl overflow-hidden">
               {hero ? (

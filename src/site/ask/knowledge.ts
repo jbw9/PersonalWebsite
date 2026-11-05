@@ -151,7 +151,7 @@ const projectEntries: KBEntry[] = projects.map((p) => ({
     .concat(p.dmgUrl ? [`Download: ${p.dmgUrl}`] : [])
     .concat([`Page on this site: ${SITE}/project/${p.id}`])
     .join("\n"),
-  tags: ["project", "build", "made", "app", "portfolio"].concat(p.id === "taxbuddy" || p.id === "tbd" ? ["now", "active"] : []),
+  tags: ["project", "build", "made", "app", "portfolio"].concat(p.id === "taxbuddy" || p.id === "bluprint" ? ["now", "active"] : []),
 }));
 
 // Which projects used each technology, counted case-insensitively ("Typescript" = "TypeScript")

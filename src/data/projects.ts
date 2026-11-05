@@ -16,6 +16,7 @@ export interface Project {
   howItWorks?: string;
   notebookUrl?: string;
   playerUrl?: string; // a self-contained interactive demo embedded on the page
+  siteUrl?: string; // the project's live site, framed whole on the page
   videoUrl?: string;
   dmgUrl?: string;
 }
@@ -86,25 +87,28 @@ No model ever decides what you owe. The model turns documents into text; every b
 Free to use. The IRS restricts e-filing of 1040-NR for many filers, so TaxBuddy produces complete print-and-mail packets today, with direct e-file support planned.`,
   },
   {
-    id: "tbd",
-    title: "TBD",
+    id: "bluprint",
+    title: "Bluprint",
     category: "AI & learning",
     description:
-      "A visual way to understand code you didn't write — start from what the app does, then drill down level by level to the exact lines behind it.",
+      "A map of any repository, drawn from its own code. Start from the steps the program takes, then click down level by level to the exact lines behind them.",
     longDescription:
-      "Code gets written faster than anyone can read it. Generating it with an LLM is cheap; understanding it well enough to trust it long term is not. Reviewing is the bottleneck, and it's capped by how many engineers you have — engineers I talked to had 10 to 15 PRs stuck in their queue, waiting on the first ones to get reviewed.\n\nThe idea came out of my Rilla onsite, where I couldn't understand the code I'd generated with Claude Code fast enough. Today the only way to explore an unfamiliar codebase is to ask an assistant \"how does this work?\", which answers one question and loses the big picture.\n\nTBD starts from the product's features, not the folder structure, because real features cut across directories. You open one, like \"Signing Up\", and each level answers one question with a short explanation and a diagram, then its parts, until you reach the real source code read straight from the repo. When the code alone can't prove something, it says so.\n\nStill heavily under development and not live yet.",
-    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion"],
+      "Code gets written faster than anyone can read it. Generating it with an LLM is cheap; understanding it well enough to trust it long term is not. Review is the new bottleneck: engineers I talked to had 10 to 15 PRs stuck in their queue, waiting on the first ones to get reviewed.\n\nThe idea came out of my Rilla onsite, where I couldn't understand the code I'd generated with Claude Code fast enough. Today the only way to explore an unfamiliar codebase is to ask an assistant \"how does this work?\", which answers one question and loses the big picture.\n\nBluprint splits a repository into the steps the program takes, not its folder structure, because real features cut across directories. Click a step and it opens onto a diagram of its parts; keep going and you reach the lines of code each part cites. Every sentence is checked against the lines it cites, and anything the code alone can't prove is marked as partial or inferred.\n\nIt runs beside the agent you already use (Claude Code, Codex, OpenCode or Pi), each in a tab next to the map. Right-click a part to add it to the agent's context, and when the agent edits the code, the map marks the parts it changed. The map is made by your own Claude Code and saved only on your computer. It installs with one line in Terminal on macOS or Linux.",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Claude Code"],
     features: [
-      "Top level is the product's features, not the repo's architecture",
-      "One level at a time: an explanation and a diagram, then its parts, down to the code",
-      "The code level reads the real repository on disk, not pasted text",
-      "Arrows only where one step genuinely comes before another",
-      "Flags what the code alone can't prove as \"not certain\"",
-      "Back, Esc and breadcrumbs step out one level at a time",
+      "Top level is the steps the program takes, not the repo's folders",
+      "Click a step to open a diagram of its parts, down to the exact lines",
+      "Every sentence checked against the code it cites; failures are removed",
+      "What the code can't prove is marked: a dashed line, or a card labelled partial or inferred",
+      "Works beside Claude Code, Codex, OpenCode and Pi, each in a tab next to the map",
+      "Right-click a part to add it to the agent's context; the map marks what the agent changed",
+      "Updates redo only the sections whose code changed and move every line reference along",
+      "Reads TypeScript, Python, Go, Rust, Java, Swift and more; the map stays on your computer",
     ],
-    github: "https://github.com/jbw9/understand-slop",
-    demo: "",
-    image: "/story/understand-slop.jpg",
+    github: "https://github.com/jbw9/bluprint",
+    demo: "https://blpr.dev",
+    siteUrl: "https://blpr.dev",
+    image: "/bluprint.jpg",
   },
   {
     id: "bonito",

@@ -249,13 +249,13 @@ export const milestones: Milestone[] = [
     emoji: "🗽",
     short: "Rilla onsite",
     title: "Rilla Voice final round in NYC",
-    body: "Got flown out to NYC for a 6-hour final round with the CTO: build something from scratch to a working demo with Claude Code. I couldn't understand the code I'd generated fast enough. The CTO said generating code is cheap; understanding it well enough to trust it is not. My manager at AWS said the same: review is the bottleneck. Engineers I talked to had 10 to 15 PRs stuck in their queue. So I started building TBD.",
+    body: "Got flown out to NYC for a 6-hour final round with the CTO: build something from scratch to a working demo with Claude Code. I couldn't understand the code I'd generated fast enough. The CTO said generating code is cheap; understanding it well enough to trust it is not. My manager at AWS said the same: review is the bottleneck. Engineers I talked to had 10 to 15 PRs stuck in their queue. So I started building Bluprint.",
     vibe: 52,
     dip: true,
     stat: "6 hours with the CTO",
     photos: [
       { src: "/story/rilla.jpg", caption: "Rilla's NYC office" },
-      { src: "/story/understand-slop.jpg", caption: "what I'm building now: TBD ↗", project: "tbd" },
+      { src: "/bluprint.jpg", caption: "what I'm building now: Bluprint ↗", project: "bluprint" },
     ],
   },
   {

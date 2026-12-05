@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-unit="units/jardin">
+  <head>
+    <meta charset="utf-8" />
+    <!-- the viewer and the house live on the apartment site; this page only gives them an address here -->
+    <base href="https://d79zv3r1ey4y5.cloudfront.net/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jardin House</title>
+    <script type="module" crossorigin src="./assets/index-Dg7TL284.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-B5Qt9EMX.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CMsvajAw.css">
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="labels"></div>
+
+    <header id="top">
+      <div class="brand"><select id="unit" hidden title="Switch apartment"></select><b id="title">Unit 487</b><span><span id="subtitle">1 bed · 1 bath</span> · <i id="where">Entry</i></span></div>
+      <nav id="modes">
+        <button data-mode="walk" class="on">Walk</button>
+        <button data-mode="dollhouse">Dollhouse</button>
+        <button data-mode="top">Top</button>
+      </nav>
+      <nav id="floors" hidden title="Floor"></nav>
+      <button id="toggle-oasis" hidden title="Night, lit only by Oasis Ambient lights">Oasis lighting</button>
+      <button id="toggle-guess" hidden title="Tint the parts built from the floor plan alone, without a photo">Guessed areas</button>
+      <button id="toggle-panel" title="Show or hide the furniture panel">Furniture</button>
+    </header>
+
+    <aside id="panel"></aside>
+
+    <section id="lighting">
+      <div id="oasis">
+        <div class="o-head"><b>Oasis Ambients</b><span id="o-meta"></span></div>
+        <div id="o-kits"></div>
+        <div id="o-own" hidden>
+          <div class="o-row"><button id="o-add">+ Add an Ambient</button><button id="o-reset">Oasis's layout</button><button id="o-none">Remove all</button></div>
+          <p class="o-note">Drag a light anywhere: it sits on what you drop it on and faces the nearest wall. <kbd>R</kbd> turns it, <kbd>Delete</kbd> removes it. <span id="o-trace"></span></p>
+        </div>
+        <div class="o-sub">Scenes <span>the phases of Oasis's Light Cycle, set for this apartment</span></div>
+        <div id="o-tones"></div>
+        <div class="o-sub">Or set your own</div>
+        <label>Tone<input id="l-kelvin" type="range" min="1000" max="4000" step="50" value="2700" /><i id="o-kelvin"></i></label>
+        <label>Brightness<input id="l-level" type="range" min="0.05" max="1" step="0.01" value="1" /><i id="o-level"></i></label>
+        <div class="o-meter"><span>Light where you look</span><b id="o-lux">—</b><em id="o-lux-word"></em></div>
+        <button id="o-compare" class="wide">Hold to compare with the ceiling lights</button>
+        <p class="o-note">Each Ambient is modelled from Oasis's published specs (500 lm, 7 W, a flat lens facing the wall, 1000&ndash;4000 K) and shown at the same scale as the apartment's own fixtures; nothing is brightened. The 4 and 8 layouts are path-traced ahead of time; your own layout is traced live in your browser, a rougher estimate. Concept demo, not made by Oasis.</p>
+      </div>
+      <div id="presets">
+        <button data-v="1,1,1">Day</button>
+        <button data-v="1,0,1.25">Daylight only</button>
+        <button data-v="0.12,1,1.5">Evening</button>
+        <button data-v="0,1,1.9">Night</button>
+      </div>
+      <label id="daynight"><span>Day</span><input id="l-time" type="range" min="0" max="1" step="0.01" value="0.15" /><span>Night</span></label>
+      <button id="l-lights" title="Switch the house lights on at any time of day">Lights</button>
+      <label>Daylight<input id="l-day" type="range" min="0" max="2" step="0.01" value="1" /></label>
+      <label>Lights<input id="l-lamp" type="range" min="0" max="2" step="0.01" value="1" /></label>
+      <label>Exposure<input id="l-exposure" type="range" min="0.3" max="3" step="0.01" value="1" /></label>
+    </section>
+
+    <div id="mapwrap"><canvas id="minimap"></canvas></div>
+    <div id="help">
+      <span class="walk">Drag to look · <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>Shift</kbd> faster · double-click the floor to go there · click a door or cabinet to open it</span>
+      <span class="doll">Drag to orbit · scroll to zoom · right-drag to pan</span>
+    </div>
+    <div id="aim"></div>
+    <div id="loading"><span>Loading apartment…</span></div>
+  </body>
+</html>
